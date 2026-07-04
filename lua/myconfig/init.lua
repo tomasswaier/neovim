@@ -18,13 +18,14 @@ require("nvim-lsp-installer").setup({
 })
 ]]
 --lsps
-require'lspconfig'.clangd.setup{}
+--[[require'lspconfig'.clangd.setup{}
 require'lspconfig'.lua_ls.setup{}
 require'lspconfig'.html.setup{}
 require'lspconfig'.cssls.setup{}
 require'lspconfig'.tailwindcss.setup{}
 require'lspconfig'.robotframework_ls.setup{}
 require'lspconfig'.intelephense.setup{}
+]]--
 --[[require("lspconfig")["tinymist"].setup {
 
         settings = {
@@ -39,7 +40,7 @@ require'lspconfig'.intelephense.setup{}
         ]]
 
 --require'lspconfig'.pyright.setup{}
-require'lspconfig'.pylsp.setup{
+--[[require'lspconfig'.pylsp.setup{
   settings = {
     pylsp = {
       plugins = {
@@ -50,7 +51,7 @@ require'lspconfig'.pylsp.setup{
       }
     }
   }
-}
+}]]--
 --require'lspconfig'.html.setup{}
 
 

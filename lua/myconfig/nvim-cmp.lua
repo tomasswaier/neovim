@@ -1,5 +1,4 @@
-local nvim_lsp = require('lspconfig')
-local capabilities = require('cmp_nvim_lsp').default_capabilities()
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 capabilities.textDocument.inlayHint = {
   dynamicRegistration = false,
@@ -8,123 +7,113 @@ capabilities.textDocument.inlayHint = {
   }
 }
 
-
-nvim_lsp.html.setup {
-  capabilities = capabilities,
-  on_attach = function(client, bufnr)
-    print("HTML LSP attached")
-  end,
-}
-
-local cmp = require'cmp'
+local cmp = require("cmp")
 
 cmp.setup({
   snippet = {
     expand = function(args)
-      vim.fn["vsnip#anonymous"](args.body) -- For `vsnip` users.
+      vim.fn["vsnip#anonymous"](args.body)
     end,
   },
   mapping = {
-    ['<Tab>'] = cmp.mapping.select_next_item(),
-    ['<S-Tab>'] = cmp.mapping.select_prev_item(),
+    ["<Tab>"] = cmp.mapping.select_next_item(),
+    ["<S-Tab>"] = cmp.mapping.select_prev_item(),
 
-    ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-    ['<C-f>'] = cmp.mapping.scroll_docs(4),
-    ['<C-Space>'] = cmp.mapping.complete(),
-    ['<C-e>'] = cmp.mapping.abort(),
-    ['<CR>'] = cmp.mapping.confirm({ select = true }),
+    ["<C-b>"] = cmp.mapping.scroll_docs(-4),
+    ["<C-f>"] = cmp.mapping.scroll_docs(4),
+    ["<C-Space>"] = cmp.mapping.complete(),
+    ["<C-e>"] = cmp.mapping.abort(),
+    ["<CR>"] = cmp.mapping.confirm({ select = true }),
   },
   sources = cmp.config.sources({
-    { name = 'nvim_lsp' },
-    { name = 'vsnip' },
+    { name = "nvim_lsp" },
+    { name = "vsnip" },
   }, {
-    { name = 'buffer' },
-  })
+    { name = "buffer" },
+  }),
 })
 
-cmp.setup.filetype('gitcommit', {
+cmp.setup.filetype("gitcommit", {
   sources = cmp.config.sources({
-    { name = 'git' },
+    { name = "git" },
   }, {
-    { name = 'buffer' },
-  })
+    { name = "buffer" },
+  }),
 })
 
-cmp.setup.cmdline({ '/', '?' }, {
+cmp.setup.cmdline({ "/", "?" }, {
   mapping = cmp.mapping.preset.cmdline(),
   sources = {
-    { name = 'buffer' }
+    { name = "buffer" }
   }
 })
 
-cmp.setup.cmdline(':', {
+cmp.setup.cmdline(":", {
   mapping = cmp.mapping.preset.cmdline(),
   sources = cmp.config.sources({
-    { name = 'path' }
+    { name = "path" }
   }, {
-    { name = 'cmdline' }
+    { name = "cmdline" }
   }),
   matching = { disallow_symbol_nonprefix_matching = false }
 })
 
--- Set up lspconfig.
-require('lspconfig')['clangd'].setup {
-  capabilities = capabilities
-}
-require('lspconfig')['vue_ls'].setup {
-  capabilities = capabilities
-}
-require('lspconfig')['ts_ls'].setup {
-  capabilities = capabilities
-}
+vim.lsp.config("clangd", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("clangd")
+
+vim.lsp.config("ts_ls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("ts_ls")
+
 capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
 
-require('lspconfig')['cssls'].setup {
-  capabilities = capabilities
+vim.lsp.config("cssls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("cssls")
 
-}
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
 
-nvim_lsp.html.setup {
+vim.lsp.config("html", {
   capabilities = capabilities,
   cmd = { "vscode-html-language-server", "--stdio" },
-  filetypes = { "html", "templ", "gohtml","vue" },
+  filetypes = { "html", "templ", "gohtml", "vue" },
   init_options = {
-    configurationSection = { "html", "css", "javascript","vue" },
+    configurationSection = { "html", "css", "javascript", "vue" },
     embeddedLanguages = {
       css = true,
-      javascript = true
+      javascript = true,
     },
-    provideFormatter = false
-  }
-}
-require('lspconfig')['tailwindcss'].setup{
-  capabilities = capabilities
-}
-require('lspconfig')['gopls'].setup {
-  capabilities = capabilities
+    provideFormatter = false,
+  },
+})
+vim.lsp.enable("html")
 
-}
-require('lspconfig')['golangci_lint_ls'].setup {
-  capabilities = capabilities
-
-}
-require('lspconfig')['robotframework_ls'].setup{
-  --cmd = {
-  --  "~/.local/share/nvim/lsp_servers/robotframework_ls/venv/bin/robotframework_ls"
-  --},
-  --filetypes = { "robot" },
-  --root_dir = require('lspconfig').util.root_pattern(".git", "."),
-  capabilities = capabilities
-}
-
-local util = require('lspconfig.util')
-
-require('lspconfig').omnisharp.setup {
+vim.lsp.config("tailwindcss", {
   capabilities = capabilities,
-  root_dir = util.root_pattern('*.sln', '*.csproj', '.git'),
+})
+vim.lsp.enable("tailwindcss")
+
+vim.lsp.config("gopls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("gopls")
+
+vim.lsp.config("golangci_lint_ls", {
+  capabilities = capabilities,
+})
+vim.lsp.enable("golangci_lint_ls")
+
+local util = require("lspconfig.util")
+
+vim.lsp.config("omnisharp", {
+  capabilities = capabilities,
+  root_dir = util.root_pattern("*.sln", "*.csproj", ".git"),
   cmd = {
     "omnisharp",
     "--languageserver",
@@ -137,45 +126,35 @@ require('lspconfig').omnisharp.setup {
       enableImportCompletion = true,
     }
   }
-}
-
-
-require'lspconfig'.asm_lsp.setup({
-    cmd = { "asm-lsp" },
-    filetypes = { "asm","s","S","nasm"},
-    root_dir = function() return vim.fn.getcwd() end,
-    settings = {
-        ["asm-lsp"] = {
-            enableHighlighting = true,
-            hoverInfo = true,
-            completion = true,
-        }
-    }
 })
+vim.lsp.enable("omnisharp")
 
---[[
-require('lspconfig')['pyright'].setup {
-  capabilities = capabilities
-}
-]]--
-require'lspconfig'.pylsp.setup{
+vim.lsp.config("asm_lsp", {
+  cmd = { "asm-lsp" },
+  filetypes = { "asm", "s", "S", "nasm" },
+  root_dir = function()
+    return vim.fn.getcwd()
+  end,
+  settings = {
+    ["asm-lsp"] = {
+      enableHighlighting = true,
+      hoverInfo = true,
+      completion = true,
+    }
+  }
+})
+vim.lsp.enable("asm_lsp")
+
+vim.lsp.config("pylsp", {
   settings = {
     pylsp = {
       plugins = {
         pycodestyle = {
-          ignore = {'W391'},
-          maxLineLength = 100
+          ignore = { "W391" },
+          maxLineLength = 100,
         }
       }
     }
   }
-}
---[[
-require'lspconfig'.html.setup {
-  capabilities = capabilities,
-}
-require'lspconfig'.cssls.setup {
-  capabilities = capabilities,
-}
-]]--
---require'lspconfig'.eslint.setup{}
+})
+vim.lsp.enable("pylsp")

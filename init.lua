@@ -1,20 +1,15 @@
-local function bootstrap_pckr()
-  local pckr_path = vim.fn.stdpath("data") .. "/pckr/pckr.nvim"
+local pckr_path = vim.fn.stdpath("data") .. "/pckr/pckr.nvim"
 
-  if not (vim.uv or vim.loop).fs_stat(pckr_path) then
-    vim.fn.system({
-      'git',
-      'clone',
-      "--filter=blob:none",
-      'https://github.com/lewis6991/pckr.nvim',
-      pckr_path
-    })
-  end
-
-  vim.opt.rtp:prepend(pckr_path)
+if not vim.uv.fs_stat(pckr_path) then
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/lewis6991/pckr.nvim",
+    pckr_path,
+  })
 end
 
-bootstrap_pckr()
--- Load additional configurations
-require("myconfig")
+vim.opt.rtp:prepend(pckr_path)
 
+require("myconfig")
